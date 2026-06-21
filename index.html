@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoaOnWeb - Kumpulan 100 Doa Islami & Artinya</title>
+    <!-- Google Fonts: Outfit for English/Indonesian, Amiri for Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div class="brand-name">
+                        <h1>DoaOnWeb</h1>
+                        <span>100 Doa Harian Islami</span>
+                    </div>
+                </div>
+                <button class="sidebar-close" id="sidebar-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <button class="menu-item active" data-category="ALL">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Semua Doa</span>
+                    <span class="count-badge" id="count-all">100</span>
+                </button>
+                <button class="menu-item" data-category="FAVORITE">
+                    <i class="fa-solid fa-star text-gold"></i>
+                    <span>Doa Favorit</span>
+                    <span class="count-badge" id="count-fav">0</span>
+                </button>
+                
+                <div class="menu-divider">KATEGORI DOA</div>
+                
+                <div class="category-menu-list" id="category-list">
+                    <!-- Dynamic categories injected by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <span>Mode Gelap</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="sidebar-info">
+                    <p>&copy; 2026 DoaOnWeb. Standalone App.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Main Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="menu-toggle-btn" id="menu-toggle-btn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h2 id="current-view-title">Semua Doa</h2>
+                        <p id="current-view-desc">Kumpulan lengkap 100 doa pilihan sehari-hari.</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Global Search Box -->
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Cari doa, arti, atau sumber...">
+                        <button class="clear-search" id="clear-search-btn">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="tasbih-trigger-btn" id="tasbih-open-btn" title="Buka Tasbih Digital">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Tasbih</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Quick Dashboard Widget / Random Doa of the Day -->
+            <section class="dashboard-widget" id="random-doa-widget">
+                <div class="widget-header">
+                    <span class="badge"><i class="fa-solid fa-star-and-crescent"></i> Doa Hari Ini</span>
+                    <button class="refresh-widget-btn" id="refresh-random-btn" title="Ganti Doa Acak">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="widget-body" id="random-doa-body">
+                    <!-- Loaded dynamically by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Settings toolbar -->
+            <section class="settings-bar">
+                <div class="font-size-adjuster">
+                    <label for="font-size-range"><i class="fa-solid fa-font"></i> Ukuran Arab:</label>
+                    <input type="range" id="font-size-range" min="20" max="44" value="28">
+                    <span id="font-size-label">28px</span>
+                </div>
+                <div class="filter-options">
+                    <select id="sort-select">
+                        <option value="id-asc">Urutan Default (1-100)</option>
+                        <option value="id-desc">Urutan Terbalik (100-1)</option>
+                        <option value="title-asc">Judul A-Z</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Doa Cards Grid -->
+            <section class="doa-container">
+                <div class="doa-grid" id="doa-grid">
+                    <!-- Cards generated dynamically by JavaScript -->
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="empty-state">
+                    <div class="empty-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Doa Tidak Ditemukan</h3>
+                    <p>Coba kata kunci pencarian lain atau pilih kategori yang berbeda.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Doa Detail Modal -->
+    <div class="modal-overlay hidden" id="doa-modal">
+        <div class="modal-container glass-modal">
+            <div class="modal-header">
+                <div class="modal-meta">
+                    <span class="modal-category-badge" id="modal-category">Kategori</span>
+                    <span class="modal-id" id="modal-id">No. 1</span>
+                </div>
+                <button class="modal-close" id="modal-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <h2 class="modal-title" id="modal-title">Judul Doa</h2>
+                
+                <div class="arabic-container">
+                    <p class="arabic-text" id="modal-arabic" dir="rtl">رَبَّنَآ اٰتِنَا...</p>
+                </div>
+                
+                <div class="latin-container">
+                    <h4>Latin:</h4>
+                    <p class="latin-text" id="modal-latin">Latin text here...</p>
+                </div>
+                
+                <div class="translation-container">
+                    <h4>Artinya:</h4>
+                    <p class="translation-text" id="modal-translation">Artinya...</p>
+                </div>
+                
+                <div class="amalan-container hidden" id="modal-amalan-box">
+                    <h4>Amalan / Tata Cara:</h4>
+                    <p class="amalan-text" id="modal-amalan">Amalan...</p>
+                </div>
+
+                <div class="source-container">
+                    <span class="source-label"><i class="fa-solid fa-circle-info"></i> Sumber:</span>
+                    <span id="modal-source">QS. Al-Baqarah: 201</span>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="action-btn fav-btn" id="modal-fav-btn">
+                    <i class="fa-regular fa-star"></i> <span>Favorit</span>
+                </button>
+                <button class="action-btn copy-btn" id="modal-copy-btn">
+                    <i class="fa-solid fa-copy"></i> <span>Salin Doa</span>
+                </button>
+                <button class="action-btn share-btn" id="modal-share-btn">
+                    <i class="fa-solid fa-share-nodes"></i> <span>Bagikan</span>
+                </button>
+                <button class="action-btn tts-btn" id="modal-tts-btn" title="Dengarkan terjemahan">
+                    <i class="fa-solid fa-volume-high"></i> <span>Dengar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Tasbih Digital Widget -->
+    <div class="modal-overlay hidden" id="tasbih-modal">
+        <div class="tasbih-container glass-modal">
+            <div class="tasbih-header">
+                <h3><i class="fa-solid fa-circle-notch"></i> Tasbih Digital</h3>
+                <button class="modal-close" id="tasbih-close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="tasbih-body">
+                <div class="tasbih-screen">
+                    <div class="tasbih-target" id="tasbih-target-label">Target: Bebas</div>
+                    <div class="tasbih-counter" id="tasbih-count-display">00</div>
+                    <div class="tasbih-lap" id="tasbih-lap-display">Putaran: 0</div>
+                </div>
+                
+                <div class="tasbih-target-selector">
+                    <span>Set Target:</span>
+                    <button class="target-btn active" data-target="0">Bebas</button>
+                    <button class="target-btn" data-target="33">33</button>
+                    <button class="target-btn" data-target="100">100</button>
+                    <button class="target-btn" data-target="7">7</button>
+                    <button class="target-btn" data-target="3">3</button>
+                </div>
+
+                <div class="tasbih-controls">
+                    <button class="tasbih-btn reset" id="tasbih-reset-btn" title="Reset Counter">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                    </button>
+                    <button class="tasbih-btn clicker" id="tasbih-click-btn">
+                        <span>TEKAN</span>
+                    </button>
+                    <button class="tasbih-btn sound-toggle" id="tasbih-sound-btn" title="Toggle Suara Click">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Toast Notification -->
+    <div class="toast-notification hidden" id="toast-notif">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Teks berhasil disalin!</span>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Load parsed data.js first (DOA_DATA is declared globally here) -->
+    <script src="js/data.js"></script>
+    <!-- Load main app.js logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>
